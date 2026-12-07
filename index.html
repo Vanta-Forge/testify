@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Name – Instant Digital Download</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 40px 32px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 32px;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .subtitle {
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 28px 0 12px;
+    }
+    ul {
+      list-style: none;
+      margin-bottom: 28px;
+    }
+    ul li {
+      padding: 8px 0 8px 28px;
+      position: relative;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    ul li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #16a34a;
+      font-weight: bold;
+    }
+    .checkout-box {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px 20px;
+      text-align: center;
+      margin: 32px 0;
+    }
+    .price {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .price-note {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .loading-text {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .guarantee {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 18px;
+      font-size: 14px;
+      color: #166534;
+      margin-bottom: 28px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      margin: 0 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <span class="badge">Instant Digital Download</span>
+    <h1>[Your Product Title Here]</h1>
+    <p class="subtitle">
+      [One clear, honest sentence describing what this digital file/template/kit is and who it helps.]
+    </p>
+
+    <h2>What’s Included Inside Your Download</h2>
+    <ul>
+      <li><strong>[File 1 – e.g., Complete Research Dossier (PDF)]:</strong> [Brief description of what is inside.]</li>
+      <li><strong>[File 2 – e.g., Ready-to-Use Templates / Scripts]:</strong> [Brief description of the format and use case.]</li>
+      <li><strong>[File 3 – e.g., Step-by-Step Setup Guide]:</strong> [Brief description of how to get started quickly.]</li>
+      <li><strong>Instant Access:</strong> Download immediately on your receipt page after checkout.</li>
+    </ul>
+
+    <div class="checkout-box">
+      <div class="price">$25.00 <span style="font-size:15px; font-weight:400;">USD</span></div>
+      <p class="price-note">One-time payment • Instant digital delivery via JVZoo</p>
+
+      <!-- Raw buy button code from buy.txt will be injected here -->
+      <div id="jvzoo-buy-button">
+        <span class="loading-text">Loading checkout button...</span>
+      </div>
+    </div>
+
+    <div class="guarantee">
+      <strong>14-Day Refund Policy:</strong> If you are not satisfied with your purchase, contact our support desk within 14 days of purchase for a full refund. <em>(Make sure this matches the exact refund days you select in JVZoo).</em>
+    </div>
+
+    <footer>
+      <p><strong>Need Help?</strong> Contact Support: <a href="mailto:support@yourdomain.com">support@yourdomain.com</a></p>
+      <p style="margin-top: 8px;">
+        All payments and digital deliveries are securely processed through JVZoo.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    async function loadBuyButton() {
+      const container = document.getElementById("jvzoo-buy-button");
+      try {
+        // Fetches buy.txt from the same directory as index.html
+        const response = await fetch("./buy.txt", { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error("Could not load buy.txt");
+        }
+        const rawHtml = await response.text();
+
+        // Inject raw HTML and execute any embedded <script> tags if present
+        container.innerHTML = rawHtml;
+        const scripts = container.querySelectorAll("script");
+        scripts.forEach((oldScript) => {
+          const newScript = document.createElement("script");
+          Array.from(oldScript.attributes).forEach((attr) =>
+            newScript.setAttribute(attr.name, attr.value)
+          );
+          newScript.textContent = oldScript.textContent;
+          oldScript.parentNode.replaceChild(newScript, oldScript);
+        });
+      } catch (error) {
+        container.innerHTML =
+          '<p style="color:#dc2626;font-size:14px;">Checkout button unavailable. Please refresh or check buy.txt.</p>';
+        console.error(error);
+      }
+    }
+
+    loadBuyButton();
+  </script>
+
+</body>
+</html>
